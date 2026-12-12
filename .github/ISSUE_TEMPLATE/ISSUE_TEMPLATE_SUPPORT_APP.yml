@@ -1,0 +1,82 @@
+name: 适配请求
+description: "申请支持新应用或新增功能。请在标题中填写应用名称。"
+title: "【适配请求】 "
+labels: [ "新需求" ]
+body:
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: ⚠️ 重要阅读
+      options:
+        - label: 我了解维护时间有限，无法保证采纳所有请求。内测用户的请求优先，实际支持情况以最新发布版本为准。
+          required: true
+        - label: 我已搜索[开放和已关闭的 Issue](https://github.com/Xposed-Modules-Repo/top.hookvip.pro/issues?q=is%3Aissue)，确认没有重复请求。
+          required: true
+        - label: 我的需求不局限于去广告。仅需去广告时，请使用 [AdClose](https://github.com/zjyzip/AdClose)。
+          required: true
+        - label: 这是新增或恢复支持的请求。现有功能失效请使用“问题反馈”模板。
+          required: true
+        - label: 我了解本项目不再受理微信相关功能请求。
+          required: true
+  - type: input
+    id: app-name
+    attributes:
+      label: 应用名称
+      description: 请在此填写您需要适配的应用名称
+      placeholder: 例如：AppShare
+    validations:
+      required: true
+  - type: input
+    id: app-pkg
+    attributes:
+      label: 应用包名
+      description: 请在此填写您需要适配的应用包名
+      placeholder: 例如：info.muge.appshare
+    validations:
+      required: true
+  - type: input
+    id: app-size
+    attributes:
+      label: 应用大小
+      description: 请在此填写应用安装包体积大小
+      placeholder: 例如：28.41MB
+    validations:
+      required: true
+  - type: input
+    id: reinforcement
+    attributes:
+      label: 加固状态
+      description: 请填写应用的加固状态(可以在MT管理器复制)
+      placeholder: "例如：未加固/360加固/梆梆加固/网易易盾/等"
+    validations:
+      required: true
+  - type: input
+    id: app-use
+    attributes:
+      label: 应用用途
+      description: 请在此填写您需要适配的应用用途
+      placeholder: 例如：第三方应用商店
+    validations:
+      required: true
+  - type: textarea
+    id: problem-description
+    attributes:
+      label: 应用需求
+      description: 请说明具体功能、所在页面和预期效果。旧版模块曾支持的功能会优先同步，请注明对应版本。
+      placeholder: 例如，希望在阅读设置中增加自定义行距选项。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: app-download
+    attributes:
+      label: 应用下载地址/安装包
+      description: 如有官方下载地址或应用商店页面，请在此填写。
+    validations:
+      required: false
+  - type: textarea
+    id: dex-unpack
+    attributes:
+      label: 脱壳任务提交 (如果已加固)
+      description: 请前往 https://56.al/upload.php 上传对应应用的APK文件(方便我们更快为你适配)
+      placeholder: "例如：https://56.al/file.php?hash=对应的hash值(上传完可以在浏览器上方复制)"

@@ -1,0 +1,70 @@
+name: "问题反馈"
+description: "反馈已有功能失效、应用闪退或其他异常。请在标题中写明应用名称和问题。"
+title: "【问题反馈】 "
+labels: [ "问题反馈" ]
+body:
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: ⚠️ 重要阅读
+      options:
+        - label: 我使用的是 LSPosed。
+          required: true
+        - label: 我已升级到[最新发布版本](https://github.com/Xposed-Modules-Repo/top.hookvip.pro/releases/latest)并确认问题仍然存在。
+          required: true
+        - label: 我已搜索[开放和已关闭的 Issue](https://github.com/Xposed-Modules-Repo/top.hookvip.pro/issues?q=is%3Aissue)，确认没有重复反馈。
+          required: true
+  - type: input
+    id: xposed-framework
+    attributes:
+      label: 使用框架
+      description: 请填写 LSPosed 分支和完整版本号。
+      placeholder: 例如：LSPosed-v1.9.2-7024-zygisk-release
+    validations:
+      required: true
+  - type: input
+    id: device-info
+    attributes:
+      label: 设备信息
+      description: 请在此说明您使用的设备型号、Android 版本等信息
+      placeholder: 例如：REDMI K80 PRO Android15
+    validations:
+      required: true
+  - type: input
+    id: app-name
+    attributes:
+      label: 应用名称
+      description: 请在此说明要反馈的应用名称
+      placeholder: 例如：AppShare
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: 应用版本号
+      description: 请在此说明要反馈的应用版本信息
+      placeholder: 例如：4.0.2(360)
+    validations:
+      required: true
+  - type: textarea
+    id: problem-description
+    attributes:
+      label: 问题描述
+      description: 请说明模块版本、复现步骤、预期结果和实际表现。如果旧版正常，请注明最后可用的版本。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: issues-screenshot
+    attributes:
+      label: 问题截图/视频
+      description: 如有截图或视频，请先遮盖个人信息再上传。
+    validations:
+      required: false
+  - type: textarea
+    id: issues-lsposedlog
+    attributes:
+      label: LSPosed 日志
+      description: 请尽量提供复现时的模块日志，上传前请移除个人信息。如无法获取，请在问题描述中说明。
+    validations:
+      required: false
